@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Admin Dashboard - Identity Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-register:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-register:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        #output {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 50px;
+        }
+        .success {
+            color: #28a745;
+            background: #e8f5e9;
+            border-left-color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+            background: #ffebee;
+            border-left-color: #dc3545;
+        }
+        .info {
+            color: #0066cc;
+            background: #e3f2fd;
+            border-left-color: #0066cc;
+        }
+        .role-info {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #555;
+        }
+        .role-info strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Hospital Admin</h1>
+            <p>Register Doctors and Medical Staff</p>
+        </header>
+
+        <div class="content">
+            <div class="role-info">
+                <strong>Roles:</strong>
+                <ul style="margin-left: 20px; margin-top: 5px;">
+                    <li><strong>doctor</strong> - Can view and update patient records</li>
+                    <li><strong>medical_staff</strong> - Can create and update patient records</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="admin-address">Wallet Address *</label>
+                <input type="text" id="admin-address" placeholder="0x...">
+            </div>
+
+            <div class="form-group">
+                <label for="admin-name">Full Name</label>
+                <input type="text" id="admin-name" placeholder="Dr. John Smith">
+            </div>
+
+            <div class="form-group">
+                <label for="admin-role">Role *</label>
+                <select id="admin-role">
+                    <option value="">-- Select Role --</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="medical_staff">Medical Staff</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-register" id="register-btn">Register Identity</button>
+            </div>
+
+            <div id="output">Ready to register...</div>
+        </div>
+    </div>
+
+    <script src="../common/libs/ethers.umd.min.js"></script>
+    <script src="js/hospital.js"></script>
+</body>
+</html>

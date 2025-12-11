@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+out/
+
+# Hardhat
+artifacts/
+cache/
+coverage/
+.openzeppelin/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Testing
+.nyc_output/
+coverage/
+
+# Temporary files
+*.tmp
+*.log
+
+# Private keys and sensitive data
+.paillier-keys.json
+*.key
+*.secret
+private_key.txt

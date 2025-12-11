@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Emergency Access - Critical Patient Data</title>
+		<style>
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body {
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+				min-height: 100vh;
+				padding: 20px;
+			}
+			.container {
+				max-width: 1000px;
+				margin: 0 auto;
+				background: white;
+				border-radius: 12px;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+				overflow: hidden;
+			}
+			header {
+				background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+				color: white;
+				padding: 30px 20px;
+				text-align: center;
+			}
+			header h1 {
+				font-size: 28px;
+				margin-bottom: 5px;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+			header p { font-size: 14px; opacity: 0.9; }
+			.content { padding: 30px; }
+			.search-section {
+				background: #f8f9fa;
+				padding: 20px;
+				border-radius: 8px;
+				margin-bottom: 30px;
+				border-left: 4px solid #e74c3c;
+			}
+			.search-group {
+				display: grid;
+				grid-template-columns: 1fr 1fr auto;
+				gap: 15px;
+				margin-bottom: 15px;
+				align-items: flex-end;
+			}
+			.form-group {
+				margin-bottom: 15px;
+			}
+			label {
+				display: block;
+				font-weight: 600;
+				color: #333;
+				font-size: 14px;
+				margin-bottom: 8px;
+			}
+			input {
+				width: 100%;
+				padding: 12px;
+				border: 2px solid #ddd;
+				border-radius: 6px;
+				font-size: 14px;
+				transition: border-color 0.3s;
+			}
+			input:focus {
+				outline: none;
+				border-color: #e74c3c;
+				box-shadow: 0 0 5px rgba(231, 76, 60, 0.2);
+			}
+			button {
+				padding: 12px 24px;
+				background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+				color: white;
+				border: none;
+				border-radius: 6px;
+				cursor: pointer;
+				font-weight: 600;
+				transition: transform 0.2s, box-shadow 0.2s;
+			}
+			button:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+			}
+			button:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+				transform: none;
+			}
+			.divider {
+				text-align: center;
+				color: #999;
+				margin: 15px 0;
+				font-weight: 600;
+			}
+			.data-section {
+				display: none;
+				background: #f8f9fa;
+				padding: 20px;
+				border-radius: 8px;
+				border-left: 4px solid #27ae60;
+			}
+			.data-section.show { display: block; }
+			.critical-info {
+				background: #ffe5e5;
+				border-left: 4px solid #e74c3c;
+				padding: 15px;
+				margin-bottom: 20px;
+				border-radius: 6px;
+			}
+			.critical-label {
+				color: #c0392b;
+				font-weight: 700;
+				font-size: 12px;
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
+				margin-bottom: 5px;
+			}
+			.data-row {
+				display: grid;
+				grid-template-columns: 200px 1fr;
+				gap: 20px;
+				margin-bottom: 15px;
+				padding: 15px;
+				background: white;
+				border-radius: 6px;
+				border-left: 3px solid #3498db;
+			}
+			.data-label {
+				font-weight: 600;
+				color: #555;
+				font-size: 14px;
+			}
+			.data-value {
+				color: #333;
+				font-size: 14px;
+			}
+			.contacts-list {
+				margin-top: 15px;
+			}
+			.contact-item {
+				background: white;
+				padding: 12px;
+				margin-bottom: 10px;
+				border-left: 3px solid #f39c12;
+				border-radius: 4px;
+			}
+			.contact-item strong { color: #333; }
+			.contact-item small { color: #777; font-size: 12px; }
+			.output {
+				padding: 15px;
+				border-radius: 6px;
+				margin-top: 20px;
+				font-weight: 600;
+				text-align: center;
+			}
+			.output.info {
+				background: #e3f2fd;
+				color: #1976d2;
+				border-left: 4px solid #1976d2;
+			}
+			.output.success {
+				background: #e8f5e9;
+				color: #388e3c;
+				border-left: 4px solid #388e3c;
+			}
+			.output.error {
+				background: #ffebee;
+				color: #c62828;
+				border-left: 4px solid #c62828;
+			}
+			.access-log {
+				margin-top: 20px;
+				background: #f5f5f5;
+				padding: 15px;
+				border-radius: 6px;
+			}
+			.access-log h3 {
+				color: #333;
+				margin-bottom: 10px;
+				font-size: 14px;
+			}
+			.log-entry {
+				background: white;
+				padding: 10px;
+				margin-bottom: 8px;
+				border-left: 3px solid #9c27b0;
+				border-radius: 4px;
+				font-size: 12px;
+				color: #666;
+			}
+			.warning {
+				background: #fff3cd;
+				border-left: 4px solid #ffc107;
+				padding: 12px;
+				border-radius: 6px;
+				color: #856404;
+				margin-bottom: 15px;
+			}
+			@media (max-width: 768px) {
+				.search-group {
+					grid-template-columns: 1fr;
+				}
+				.data-row {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>🚨 Emergency Access</h1>
+				<p>Critical Patient Data Lookup - Authorized Emergency Personnel Only</p>
+			</header>
+
+			<div class="content">
+				<div class="warning">
+					<strong>⚠ CONFIDENTIAL:</strong> All access to patient data is logged and audited. Unauthorized access will result in legal action.
+				</div>
+
+				<!-- Search Section -->
+				<div class="search-section">
+					<h2>Lookup Patient Information</h2>
+
+					<div class="search-group">
+						<div class="form-group">
+							<label>Patient Phone Number</label>
+							<input type="text" id="patient-phone" placeholder="+1 (555) 123-4567">
+						</div>
+						<div class="form-group"></div>
+						<button id="lookup-phone-btn">🔍 Search by Phone</button>
+					</div>
+
+					<div class="divider">OR</div>
+
+					<div class="search-group">
+						<div class="form-group">
+							<label>Patient Wallet Address</label>
+							<input type="text" id="patient-wallet" placeholder="0x...">
+						</div>
+						<div class="form-group"></div>
+						<button id="lookup-address-btn">🔍 Search by Address</button>
+					</div>
+				</div>
+
+				<!-- Output and Data Section -->
+				<div id="output" class="output info">Ready to lookup patient information...</div>
+
+				<!-- Patient Data Section (Hidden by default) -->
+				<div id="data-section" class="data-section">
+					<h2 style="margin-bottom: 20px;">⚠ CRITICAL PATIENT INFORMATION</h2>
+
+					<!-- Blood Type - Critical -->
+					<div class="critical-info">
+						<div class="critical-label">🩸 BLOOD TYPE</div>
+						<div style="font-size: 24px; font-weight: bold; color: #c0392b;">
+							<span id="blood-type-display">-</span>
+						</div>
+					</div>
+
+					<!-- Allergies - Critical -->
+					<div class="critical-info">
+						<div class="critical-label">⚠ ALLERGIES</div>
+						<div id="allergies-display" style="font-size: 16px; color: #c0392b; font-weight: 600;">None documented</div>
+					</div>
+
+					<!-- Patient Address -->
+					<div class="data-row">
+						<div class="data-label">Patient Address</div>
+						<div class="data-value" id="patient-addr-display">-</div>
+					</div>
+
+					<!-- Emergency Contacts -->
+					<div class="data-row">
+						<div class="data-label">Emergency Contacts</div>
+						<div id="contacts-display" class="data-value">No contacts registered</div>
+					</div>
+
+					<!-- Profile Status -->
+					<div class="data-row">
+						<div class="data-label">Public Profile</div>
+						<div class="data-value" id="public-status-display">-</div>
+					</div>
+
+					<!-- Access Logs -->
+					<div class="access-log">
+						<h3>📋 Access Audit Trail</h3>
+						<div id="access-logs-display" style="font-size: 12px; color: #666;">
+							Fetching access logs...
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="../../common/libs/ethers.umd.min.js"></script>
+		<script src="./js/emergency_access.js"></script>
+	</body>
+</html>

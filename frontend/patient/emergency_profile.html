@@ -1,0 +1,254 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Emergency Profile</title>
+		<style>
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body {
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				min-height: 100vh;
+				padding: 20px;
+			}
+			.container {
+				max-width: 900px;
+				margin: 0 auto;
+				background: white;
+				border-radius: 12px;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+				overflow: hidden;
+			}
+			header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 30px 20px;
+				text-align: center;
+			}
+			header h1 { font-size: 28px; margin-bottom: 5px; }
+			header p { font-size: 14px; opacity: 0.9; }
+			.content { padding: 30px; }
+			.section { margin-bottom: 30px; border-bottom: 2px solid #e0e0e0; padding-bottom: 20px; }
+			.section:last-child { border-bottom: none; }
+			h2 {
+				color: #333;
+				margin-bottom: 15px;
+				font-size: 18px;
+				border-bottom: 2px solid #667eea;
+				padding-bottom: 10px;
+			}
+			.form-group {
+				margin-bottom: 15px;
+			}
+			label {
+				display: block;
+				font-weight: 600;
+				color: #333;
+				font-size: 14px;
+				margin-bottom: 8px;
+			}
+			input, textarea {
+				width: 100%;
+				padding: 10px;
+				border: 2px solid #e0e0e0;
+				border-radius: 6px;
+				font-size: 14px;
+				transition: border-color 0.3s;
+				font-family: inherit;
+			}
+			input:focus, textarea:focus {
+				outline: none;
+				border-color: #667eea;
+			}
+			textarea {
+				resize: vertical;
+				min-height: 80px;
+			}
+			.button-group {
+				display: flex;
+				gap: 10px;
+				margin-top: 15px;
+			}
+			button {
+				flex: 1;
+				padding: 12px 20px;
+				border: none;
+				border-radius: 6px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s;
+				font-size: 14px;
+			}
+			.btn-primary {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+			}
+			.btn-primary:hover:not(:disabled) {
+				transform: translateY(-2px);
+				box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+			}
+			.btn-secondary {
+				background: #6c757d;
+				color: white;
+			}
+			.btn-danger {
+				background: #dc3545;
+				color: white;
+			}
+			button:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+			}
+			#output {
+				margin-top: 20px;
+				padding: 15px;
+				background: #f5f5f5;
+				border-radius: 6px;
+				border-left: 4px solid #667eea;
+				font-size: 13px;
+				line-height: 1.6;
+				word-wrap: break-word;
+			}
+			.success { color: #28a745; background: #e8f5e9; border-left-color: #28a745; }
+			.error { color: #dc3545; background: #ffebee; border-left-color: #dc3545; }
+			.info { color: #0066cc; background: #e3f2fd; border-left-color: #0066cc; }
+			.note {
+				background: #fff3cd;
+				border-left: 4px solid #ffc107;
+				padding: 12px;
+				border-radius: 6px;
+				margin-bottom: 15px;
+				font-size: 13px;
+				color: #856404;
+			}
+			.contact-item {
+				background: #f9f9f9;
+				padding: 15px;
+				margin-bottom: 10px;
+				border-radius: 6px;
+				border-left: 4px solid #28a745;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.contact-info {
+				flex: 1;
+			}
+			.contact-info strong {
+				display: block;
+				color: #333;
+				margin-bottom: 5px;
+			}
+			.contact-info small {
+				color: #666;
+			}
+			.qr-container {
+				text-align: center;
+				margin: 20px 0;
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 6px;
+			}
+			.qr-container canvas {
+				max-width: 300px;
+				border: 2px solid #667eea;
+				border-radius: 6px;
+			}
+			.qr-note {
+				font-size: 12px;
+				color: #666;
+				margin-top: 10px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>🚑 Emergency Profile</h1>
+				<p>Manage your emergency medical information</p>
+			</header>
+
+			<div class="content">
+				<div class="note">
+					<strong>⚠️ CRITICAL:</strong> This information will be visible to emergency responders (ambulance, ER staff) in life-threatening situations. Keep it updated and accurate!
+				</div>
+
+				<!-- Create/Update Emergency Profile Section -->
+				<div class="section">
+					<h2>Basic Emergency Information</h2>
+					<div class="form-group">
+						<label for="phone">Phone Number *</label>
+						<input type="text" id="phone" placeholder="Your phone number (for emergency responders to find you)" />
+						<small style="color: #666; margin-top: 5px; display: block;">This number will be hashed and stored. Emergency responders can look you up by phone.</small>
+					</div>
+
+					<div class="form-group">
+						<label for="blood-type">Blood Type *</label>
+						<input type="text" id="blood-type" placeholder="e.g., O+, A-, B+, AB-" />
+					</div>
+
+					<div class="form-group">
+						<label for="allergies">Allergies (comma-separated)</label>
+						<textarea id="allergies" placeholder="e.g., Penicillin, Nuts, Latex"></textarea>
+					</div>
+
+					<div class="form-group">
+						<label>
+							<input type="checkbox" id="is-public" /> Make profile visible to all emergency responders
+						</label>
+						<small style="color: #666; display: block; margin-top: 5px;">If unchecked, only you can manage who sees your profile</small>
+					</div>
+
+					<div class="button-group">
+						<button class="btn-primary" id="save-profile-btn">Save Emergency Profile</button>
+					</div>
+				</div>
+
+				<!-- Emergency Contacts Section -->
+				<div class="section">
+					<h2>Emergency Contacts</h2>
+					<p style="color: #666; margin-bottom: 15px;">Add people who should be contacted in an emergency (family, friends, doctors)</p>
+
+					<div class="form-group">
+						<label for="contact-name">Contact Name</label>
+						<input type="text" id="contact-name" placeholder="e.g., Mom, Dad, Sister" />
+					</div>
+
+					<div class="form-group">
+						<label for="contact-relationship">Relationship</label>
+						<input type="text" id="contact-relationship" placeholder="e.g., Mother, Father, Friend" />
+					</div>
+
+					<div class="form-group">
+						<label for="contact-phone">Phone Number</label>
+						<input type="text" id="contact-phone" placeholder="Contact's phone number" />
+					</div>
+
+					<button class="btn-primary" id="add-contact-btn">Add Emergency Contact</button>
+
+					<div id="contacts-list" style="margin-top: 20px;">
+						<!-- Contacts will be displayed here -->
+					</div>
+				</div>
+
+				<!-- QR Code Section -->
+				<div class="section">
+					<h2>Emergency QR Code</h2>
+					<p style="color: #666; margin-bottom: 15px;">Emergency responders can scan this QR code to instantly access your critical medical information</p>
+					<div class="qr-container">
+						<div id="qr-code">Generate your emergency profile QR code</div>
+						<div class="qr-note">Scan with emergency response app to view your critical health data</div>
+					</div>
+					<button class="btn-primary" id="download-qr-btn" style="width: auto; margin-top: 10px;">Download QR Code</button>
+				</div>
+
+				<!-- Output Messages -->
+				<div id="output">Ready to set up your emergency profile...</div>
+			</div>
+		</div>
+
+		<script src="../common/libs/ethers.umd.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+		<script src="./js/emergency_profile.js"></script>
+	</body>
+</html>

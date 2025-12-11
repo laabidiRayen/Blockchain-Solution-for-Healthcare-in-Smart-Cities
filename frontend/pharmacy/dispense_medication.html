@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Dispense Medication</title>
+		<style>
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body {
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				min-height: 100vh;
+				padding: 20px;
+			}
+			.container {
+				max-width: 800px;
+				margin: 0 auto;
+				background: white;
+				border-radius: 12px;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+				overflow: hidden;
+			}
+			header {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 30px 20px;
+				text-align: center;
+			}
+			header h1 { font-size: 28px; margin-bottom: 5px; }
+			header p { font-size: 14px; opacity: 0.9; }
+			.content { padding: 30px; }
+			.section { margin-bottom: 25px; }
+			h2 {
+				color: #333;
+				margin-bottom: 15px;
+				font-size: 18px;
+				border-bottom: 2px solid #667eea;
+				padding-bottom: 10px;
+			}
+			.form-group {
+				margin-bottom: 15px;
+				display: flex;
+				gap: 10px;
+				align-items: flex-end;
+			}
+			label {
+				font-weight: 600;
+				color: #333;
+				font-size: 14px;
+				min-width: 140px;
+			}
+			input {
+				flex: 1;
+				padding: 10px;
+				border: 2px solid #e0e0e0;
+				border-radius: 6px;
+				font-size: 14px;
+				transition: border-color 0.3s;
+			}
+			input:focus {
+				outline: none;
+				border-color: #667eea;
+			}
+			button {
+				padding: 10px 20px;
+				border: none;
+				border-radius: 6px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s;
+				font-size: 14px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+			}
+			button:hover:not(:disabled) {
+				transform: translateY(-2px);
+				box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+			}
+			button:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+			}
+			.note {
+				background: #fff3cd;
+				border-left: 4px solid #ffc107;
+				padding: 12px;
+				border-radius: 6px;
+				margin-bottom: 15px;
+				font-size: 13px;
+				color: #856404;
+			}
+			#output {
+				margin-top: 20px;
+				padding: 15px;
+				background: #f5f5f5;
+				border-radius: 6px;
+				border-left: 4px solid #667eea;
+				font-size: 13px;
+				line-height: 1.6;
+				word-wrap: break-word;
+				min-height: 50px;
+			}
+			.success { color: #28a745; background: #e8f5e9; border-left-color: #28a745; }
+			.error { color: #dc3545; background: #ffebee; border-left-color: #dc3545; }
+			.info { color: #0066cc; background: #e3f2fd; border-left-color: #0066cc; }
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>💊 Dispense Medication</h1>
+				<p>Process medication dispensing</p>
+			</header>
+
+			<div class="content">
+				<div class="note">
+					<strong>📋 Medication Dispensing:</strong> Use the Verify Prescription page to check prescription details and mark medications as dispensed. This page can be used for quick dispensing after verification.
+				</div>
+
+				<div class="section">
+					<h2>Quick Dispense</h2>
+					<p style="color: #666; margin-bottom: 15px;">
+						Navigate to <strong>Verify Prescription</strong> to check prescription details before dispensing medication.
+					</p>
+					<a href="./verify_prescription.html" style="display: inline-block; padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 6px; font-weight: 600;">
+						Go to Verify Prescription
+					</a>
+				</div>
+
+				<div id="output" style="margin-top: 30px;">
+					Prescription verification system is ready. Use the Verify Prescription page to manage prescriptions.
+				</div>
+			</div>
+		</div>
+
+		<script src="../common/libs/ethers.umd.min.js"></script>
+	</body>
+</html>
